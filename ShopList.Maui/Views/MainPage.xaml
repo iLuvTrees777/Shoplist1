@@ -5,7 +5,6 @@
              xmlns:viewmodels="clr-namespace:ShopList.Maui.ViewModels"
              xmlns:models="clr-namespace:ShopList.Maui.Models"
              Title="Lista de Compras">
-
     <ContentPage.BindingContext>
         <viewmodels:MainViewModel/>
     </ContentPage.BindingContext>
@@ -15,29 +14,38 @@
             Margin="8"
             BackgroundColor="Black"
             EmptyView="Aun no han registrado elementos en la lista"
-            ItemsSource="{Binding Items}">
+            ItemsSource="{Binding Items} ">
 
             <CollectionView.ItemTemplate>
                 <DataTemplate
                     x:DataType="{x:Type models:ShopListItem}">
                     <Border
                         Stroke="DarkGray"
-                        StrokeThickness="1"
+                        StrokeThickness ="1"
                         Padding="8,0">
-
                         <Grid
                             ColumnDefinitions="3*,*,AUTO">
+
+
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding 
+                                    Path=BindingContext.ShowItemDetailFormCommand,
+                                    Source={RelativeSource Mode=FinAncestor,
+                                    AncestorType={x:Type CollectionView}}}"
+                                    CommandParameter="{Binding}"/>
+                            </Grid.GestureRecognizers>
+
+
                             <Label
                                 Grid.Column="0"
                                 Text="{Binding Nombre}"
                                 VerticalOptions="Center"/>
 
-
                             <Label
-                                 Grid.Column="1"
-                              Text="{Binding Cantidad}"
+                                Grid.Column="1"
+                                Text="{Binding Cantidad}"
                                 VerticalOptions="Center"/>
-
 
                             <HorizontalStackLayout
                                 Grid.Column="2">
@@ -46,31 +54,25 @@
                                 <Label
                                     Text="Comprado"
                                     VerticalOptions="Center"/>
+
                             </HorizontalStackLayout>
-
-
 
                         </Grid>
 
                     </Border>
-
                 </DataTemplate>
             </CollectionView.ItemTemplate>
 
         </CollectionView>
 
         <Button
-            Text="+"
-            Command="{Binding Path=ShowNewItemFromCommand}"
-            WidthRequest="56"
-            HeightRequest="56"
-            FontSize="24"
-            HorizontalOptions="End"
-            VerticalOptions="End"
-            Margin="16">
-
-        </Button>
-
+          Text="+"
+          Command="{Binding Path=ShowNewItemFromCommand}"
+          WidthRequest="56"
+          HeightRequest="56"
+          FontSize="24"
+          HorizontalOptions="End"
+          VerticalOptions="End"  
+          Margin="16"/>
     </Grid>
-
 </ContentPage>

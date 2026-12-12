@@ -7,6 +7,7 @@ namespace ShopList.Maui
         public App()
         {
             InitializeComponent();
+           
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
